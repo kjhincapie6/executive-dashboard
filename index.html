@@ -4,13 +4,24 @@
 <meta charset="UTF-8">
 <title>Reporte Estratégico Medellín</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <style>
   body { font-family: sans-serif; background: #f4f6f9; padding: 20px; }
   h1 { color: #1e293b; margin-bottom: 20px; }
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
   .card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
   .val { font-size: 28px; font-weight: bold; color: #2563eb; }
-  .analisis { white-space: pre-wrap; line-height: 1.6; color: #334155; }
+  .analisis { line-height: 1.6; color: #334155; }
+  .analisis h3 { color: #1e293b; margin: 22px 0 10px; }
+  .analisis h3:first-child { margin-top: 0; }
+  .analisis h4 { color: #1e293b; margin: 16px 0 6px; }
+  .analisis p { margin: 10px 0; }
+  .analisis ul, .analisis ol { padding-left: 22px; margin: 8px 0; }
+  .analisis li { margin-bottom: 8px; }
+  .analisis li ol { margin-top: 6px; }
+  .analisis hr { border: none; border-top: 1px solid #e2e8f0; margin: 20px 0; }
+  .analisis pre { background: #f1f5f9; padding: 14px; border-radius: 8px; overflow-x: auto; }
+  .analisis code { font-family: 'Courier New', monospace; font-size: 13.5px; }
   canvas { max-width: 300px; max-height: 200px; margin: auto; display: block; }
 </style>
 </head>
@@ -48,12 +59,13 @@
 <!-- Análisis IA -->
 <div class="card" style="margin-top:20px;">
   <h3>Análisis de Estrategia (IA)</h3>
-  <div class="analisis">
-    MEMORÁNDUM
+  <div id="analisis-content" class="analisis"></div>
+  <script type="text/markdown" id="analisis-raw">
+**MEMORÁNDUM**
 
-A: Junta Directiva  
-DE: Analista Financiero Senior  
-ASUNTO: Análisis de Desempeño Financiero y Evaluación de Margen Operativo  
+**A:** Junta Directiva
+**DE:** Analista Financiero Senior
+**ASUNTO:** Análisis de Desempeño Financiero y Evaluación de Margen Operativo
 
 ---
 
@@ -61,25 +73,11 @@ ASUNTO: Análisis de Desempeño Financiero y Evaluación de Margen Operativo
 
 A continuación, se presentan las fórmulas financieras y los cálculos detallados que sustentan la evaluación del periodo actual, utilizando la notación estándar para el análisis de rentabilidad:
 
-*   Utilidad Operativa ($UO$): Representa el beneficio obtenido antes de impuestos e intereses, deduciendo los costos totales de las ventas totales.
-    $$UO = Ventas\ Totales\ (V) - Costos\ Totales\ (C)$$
-    $$UO = 121,560,000 - 58,715,000 = 62,845,000$$
-
-*   Margen Operativo ($MO$): Mide la eficiencia operativa de la organización, expresando la utilidad como porcentaje de los ingresos totales.
-    $$MO = \left( \frac{UO}{V} \right) \times 100$$
-    $$MO = \left( \frac{62,845,000}{121,560,000} \right) \times 100 \approx 51.70\%$$
-
-*   Precio Promedio Unitario ($PPU$): Determina el valor medio de facturación por cada unidad colocada en el mercado.
-    $$PPU = \frac{V}{Unidades\ Vendidas\ (U)}$$
-    $$PPU = \frac{121,560,000}{10,259} \approx 11,849.11$$
-
-*   Costo Promedio Unitario ($CPU$): Indica el costo medio asociado a la producción y comercialización de cada unidad vendida.
-    $$CPU = \frac{C}{U}$$
-    $$CPU = \frac{58,715,000}{10,259} \approx 5,723.27$$
-
-*   Margen de Contribución Unitario ($MCU$): El beneficio neto que aporta cada unidad vendida a la cobertura de los costos fijos y la generación de utilidades.
-    $$MCU = PPU - CPU$$
-    $$MCU = 11,849.11 - 5,723.27 = 6,125.84$$
+* **Utilidad Operativa (UO):** Representa el beneficio obtenido antes de impuestos e intereses, deduciendo los costos totales de las ventas totales.<br>**UO = Ventas Totales (V) − Costos Totales (C)**<br>**UO = 121,560,000 − 58,715,000 = 62,845,000**
+* **Margen Operativo (MO):** Mide la eficiencia operativa de la organización, expresando la utilidad como porcentaje de los ingresos totales.<br>**MO = (UO ÷ V) × 100**<br>**MO = (62,845,000 ÷ 121,560,000) × 100 ≈ 51.70%**
+* **Precio Promedio Unitario (PPU):** Determina el valor medio de facturación por cada unidad colocada en el mercado.<br>**PPU = V ÷ Unidades Vendidas (U)**<br>**PPU = 121,560,000 ÷ 10,259 ≈ 11,849.11**
+* **Costo Promedio Unitario (CPU):** Indica el costo medio asociado a la producción y comercialización de cada unidad vendida.<br>**CPU = C ÷ U**<br>**CPU = 58,715,000 ÷ 10,259 ≈ 5,723.27**
+* **Margen de Contribución Unitario (MCU):** El beneficio neto que aporta cada unidad vendida a la cobertura de los costos fijos y la generación de utilidades.<br>**MCU = PPU − CPU**<br>**MCU = 11,849.11 − 5,723.27 = 6,125.84**
 
 ---
 
@@ -112,10 +110,10 @@ El siguiente objeto JSON sintetiza los indicadores clave de rendimiento (KPIs) p
 
 Para la presentación formal ante la Asamblea General de Accionistas, se propone la implementación del siguiente esquema visual:
 
-*   Tipo de Gráfico: Gráfico de Cascada (Waterfall Chart) complementado con un Gráfico de Indicador de Aguja (Gauge Chart).
-*   Justificación Técnica: 
-    1.  El *Gráfico de Cascada* es la herramienta idónea para ilustrar la conciliación financiera. Permite observar de forma desagregada cómo el bloque inicial de ingresos ($121.56M) se ve disminuido por la estructura de costos ($58.71M) hasta llegar a la Utilidad Operativa final ($62.84M). Esto facilita la identificación visual inmediata del impacto de los costos sobre el ingreso bruto.
-    2.  El *Gráfico de Aguja* se ubicará al costado para mostrar el Margen Operativo del $51.70\%$. Al configurarlo con zonas de color (Rojo: $<35\%$, Amarillo: $35\%-45\%$, Verde: $>45\%$), la Junta Directiva podrá contrastar visualmente que el rendimiento actual se sitúa sólidamente en la zona de desempeño sobresaliente.
+* **Tipo de Gráfico:** Gráfico de Cascada (Waterfall Chart) complementado con un Gráfico de Indicador de Aguja (Gauge Chart).
+* **Justificación Técnica:**
+    1. El *Gráfico de Cascada* es la herramienta idónea para ilustrar la conciliación financiera. Permite observar de forma desagregada cómo el bloque inicial de ingresos ($121.56M) se ve disminuido por la estructura de costos ($58.71M) hasta llegar a la Utilidad Operativa final ($62.84M). Esto facilita la identificación visual inmediata del impacto de los costos sobre el ingreso bruto.
+    2. El *Gráfico de Aguja* se ubicará al costado para mostrar el Margen Operativo del 51.70%. Al configurarlo con zonas de color (Rojo: menor a 35%, Amarillo: 35%–45%, Verde: mayor a 45%), la Junta Directiva podrá contrastar visualmente que el rendimiento actual se sitúa sólidamente en la zona de desempeño sobresaliente.
 
 ---
 
@@ -131,15 +129,16 @@ La relación costo-beneficio a nivel unitario muestra que el costo de producir y
 
 ### 5. Conclusión Ejecutiva y Recomendaciones Estratégicas
 
-#### Conclusión:
+#### Conclusión
+
 La salud financiera de la compañía es excelente. La operación actual es altamente rentable y demuestra una baja sensibilidad al punto de equilibrio debido al elevado margen unitario. Sin embargo, un margen tan robusto también sugiere que existe espacio para optimizar el volumen de ventas mediante estrategias de penetración de mercado.
 
-#### Recomendaciones Estratégicas para la Junta Directiva:
+#### Recomendaciones Estratégicas para la Junta Directiva
 
-1.  Escalamiento de la Fuerza Comercial: Dado que el margen unitario ($6,125.84) es sustancial, se recomienda incrementar el presupuesto de marketing y adquisición de clientes (CAC). Incluso si esta estrategia eleva marginalmente el costo unitario promedio, el incremento en el volumen de unidades vendidas ($U$) generará un crecimiento exponencial en la utilidad neta absoluta.
-2.  Blindaje de la Cadena de Suministro: Se sugiere negociar contratos de suministro a largo plazo para asegurar el costo promedio unitario actual ($5,723.27). Proteger este nivel de costos ante presiones inflacionarias garantizará la sostenibilidad del margen por encima del 50% en los próximos ejercicios.
-3.  Evaluación de Elasticidad de Precios: Realizar un estudio de mercado para evaluar si una reducción estratégica y controlada de precios (p. ej., un 5%) podría desbloquear un crecimiento de volumen superior al 15%. La robustez del margen actual permite jugar de manera agresiva con la política de precios para desplazar competidores sin arriesgar la viabilidad financiera.
-  </div>
+1. **Escalamiento de la Fuerza Comercial:** Dado que el margen unitario ($6,125.84) es sustancial, se recomienda incrementar el presupuesto de marketing y adquisición de clientes (CAC). Incluso si esta estrategia eleva marginalmente el costo unitario promedio, el incremento en el volumen de unidades vendidas (U) generará un crecimiento exponencial en la utilidad neta absoluta.
+2. **Blindaje de la Cadena de Suministro:** Se sugiere negociar contratos de suministro a largo plazo para asegurar el costo promedio unitario actual ($5,723.27). Proteger este nivel de costos ante presiones inflacionarias garantizará la sostenibilidad del margen por encima del 50% en los próximos ejercicios.
+3. **Evaluación de Elasticidad de Precios:** Realizar un estudio de mercado para evaluar si una reducción estratégica y controlada de precios (p. ej., un 5%) podría desbloquear un crecimiento de volumen superior al 15%. La robustez del margen actual permite jugar de manera agresiva con la política de precios para desplazar competidores sin arriesgar la viabilidad financiera.
+  </script>
 </div>
 
 <script>
@@ -184,6 +183,11 @@ La salud financiera de la compañía es excelente. La operación actual es altam
       }
     }
   });
+
+  // Renderizar el análisis (Markdown -> HTML) para que el texto generado por IA
+  // se vea siempre bien formateado, sin símbolos de Markdown/LaTeX sueltos.
+  const analisisRaw = document.getElementById('analisis-raw').textContent;
+  document.getElementById('analisis-content').innerHTML = marked.parse(analisisRaw);
 </script>
 
 </body>
