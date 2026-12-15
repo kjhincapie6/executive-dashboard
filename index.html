@@ -45,6 +45,7 @@
   .tok-num { color: #fcd34d; }
   .tok-lit { color: #f9a8d4; }
   .tok-pun { color: #94a3b8; }
+  .tok-cur { color: #fde68a; user-select: none; -webkit-user-select: none; margin-right: 1px; }
   canvas { max-width: 300px; max-height: 200px; margin: auto; display: block; }
 </style>
 </head>
@@ -212,15 +213,26 @@ La salud financiera de la compañía es excelente. La operación actual es altam
 
   // Bloques de código: colorea el JSON y los envuelve en una tarjeta con botón "Copiar".
   function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  // Campos en pesos: el "$" se dibuja solo en pantalla; el JSON copiado queda con números puros.
+  var CAMPOS_PESOS = ['ventas_totales', 'costos_totales', 'utilidad_operativa',
+    'precio_promedio_unitario', 'costo_promedio_unitario', 'margen_unitario_absoluto'];
   function colorearJSON(texto) {
+    var ultimaClave = '';
     return esc(texto).replace(
       /("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)|([{}\[\],])/g,
       function (m, str, dosPuntos, lit, num, pun) {
-        if (str) return dosPuntos
-          ? '<span class="tok-key">' + str + '</span><span class="tok-pun">' + dosPuntos + '</span>'
-          : '<span class="tok-str">' + str + '</span>';
+        if (str) {
+          if (dosPuntos) ultimaClave = str.slice(1, -1);
+          return dosPuntos
+            ? '<span class="tok-key">' + str + '</span><span class="tok-pun">' + dosPuntos + '</span>'
+            : '<span class="tok-str">' + str + '</span>';
+        }
         if (lit) return '<span class="tok-lit">' + lit + '</span>';
-        if (num !== undefined && num !== '') return '<span class="tok-num">' + num + '</span>';
+        if (num !== undefined && num !== '') {
+          var peso = CAMPOS_PESOS.indexOf(ultimaClave) !== -1
+            ? '<span class="tok-cur" aria-hidden="true">$</span>' : '';
+          return '<span class="tok-num">' + peso + num + '</span>';
+        }
         return '<span class="tok-pun">' + pun + '</span>';
       });
   }
