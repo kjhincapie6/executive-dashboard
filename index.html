@@ -20,8 +20,31 @@
   .analisis li { margin-bottom: 8px; }
   .analisis li ol { margin-top: 6px; }
   .analisis hr { border: none; border-top: 1px solid #e2e8f0; margin: 20px 0; }
-  .analisis pre { background: #f1f5f9; padding: 14px; border-radius: 8px; overflow-x: auto; }
   .analisis code { font-family: 'Courier New', monospace; font-size: 13.5px; }
+
+  /* Bloque de código (JSON): tarjeta oscura con cabecera, colores y botón copiar */
+  .codeblock { margin: 16px 0; border-radius: 12px; overflow: hidden; background: #0f172a;
+    box-shadow: 0 4px 14px rgba(15,23,42,.18); border: 1px solid #1e293b; }
+  .codeblock-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 9px 14px; background: #1e293b; border-bottom: 1px solid #334155; }
+  .codeblock-dots { display: flex; gap: 6px; }
+  .codeblock-dots i { width: 10px; height: 10px; border-radius: 50%; background: #475569; display: block; }
+  .codeblock-dots i:nth-child(1) { background: #f87171; }
+  .codeblock-dots i:nth-child(2) { background: #fbbf24; }
+  .codeblock-dots i:nth-child(3) { background: #4ade80; }
+  .codeblock-lang { flex: 1; font: 600 11px/1 sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #94a3b8; }
+  .codeblock-copy { font: 600 12px/1 sans-serif; color: #e2e8f0; background: #334155; border: 1px solid #475569;
+    border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+  .codeblock-copy:hover { background: #475569; }
+  .codeblock-copy:focus-visible { outline: 2px solid #60a5fa; outline-offset: 2px; }
+  .analisis .codeblock pre { margin: 0; padding: 16px 18px; background: transparent; border-radius: 0;
+    overflow-x: auto; color: #e2e8f0; line-height: 1.65; }
+  .analisis .codeblock code { color: inherit; font-size: 13.5px; }
+  .tok-key { color: #7dd3fc; }
+  .tok-str { color: #86efac; }
+  .tok-num { color: #fcd34d; }
+  .tok-lit { color: #f9a8d4; }
+  .tok-pun { color: #94a3b8; }
   canvas { max-width: 300px; max-height: 200px; margin: auto; display: block; }
 </style>
 </head>
@@ -186,6 +209,41 @@ La salud financiera de la compañía es excelente. La operación actual es altam
   // se vea siempre bien formateado, sin símbolos de Markdown/LaTeX sueltos.
   const analisisRaw = document.getElementById('analisis-raw').textContent;
   document.getElementById('analisis-content').innerHTML = marked.parse(analisisRaw);
+
+  // Bloques de código: colorea el JSON y los envuelve en una tarjeta con botón "Copiar".
+  function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function colorearJSON(texto) {
+    return esc(texto).replace(
+      /("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)|([{}\[\],])/g,
+      function (m, str, dosPuntos, lit, num, pun) {
+        if (str) return dosPuntos
+          ? '<span class="tok-key">' + str + '</span><span class="tok-pun">' + dosPuntos + '</span>'
+          : '<span class="tok-str">' + str + '</span>';
+        if (lit) return '<span class="tok-lit">' + lit + '</span>';
+        if (num !== undefined && num !== '') return '<span class="tok-num">' + num + '</span>';
+        return '<span class="tok-pun">' + pun + '</span>';
+      });
+  }
+  document.querySelectorAll('#analisis-content pre').forEach(function (pre) {
+    var code = pre.querySelector('code');
+    if (!code) return;
+    var esJSON = /language-json/.test(code.className);
+    var texto = code.textContent;
+    if (esJSON) code.innerHTML = colorearJSON(texto);
+    var caja = document.createElement('div');
+    caja.className = 'codeblock';
+    caja.innerHTML = '<div class="codeblock-bar"><span class="codeblock-dots"><i></i><i></i><i></i></span>' +
+      '<span class="codeblock-lang">' + (esJSON ? 'JSON' : 'Código') + '</span>' +
+      '<button type="button" class="codeblock-copy">Copiar</button></div>';
+    pre.parentNode.insertBefore(caja, pre);
+    caja.appendChild(pre);
+    var boton = caja.querySelector('.codeblock-copy');
+    boton.addEventListener('click', function () {
+      var listo = function () { boton.textContent = '¡Copiado!'; setTimeout(function () { boton.textContent = 'Copiar'; }, 1800); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texto).then(listo, listo);
+      else listo();
+    });
+  });
 </script>
 
 </body>
